@@ -1,0 +1,32 @@
+FELIZ ANO NOVO — SITE + PAINEL ADMIN
+
+ARQUIVOS
+- index.html: página pública que todos acessam.
+- admin.html: painel de administração.
+- config.js: URL e chave pública do Supabase.
+- setup_supabase.sql: estrutura e políticas do banco/armazenamento.
+
+PUBLICAÇÃO NO RENDER
+1. Coloque os quatro arquivos na raiz de um repositório GitHub.
+2. No Render, crie um Static Site conectado ao repositório.
+3. Build Command: deixe vazio.
+4. Publish Directory: .
+5. Depois do deploy, a página fica em / e o painel em /admin.html.
+
+CONFIGURAÇÃO DO SUPABASE
+1. Crie um projeto Supabase separado para este site (não misture com o banco do seu agente de vendas).
+2. No SQL Editor, execute todo o conteúdo de setup_supabase.sql.
+3. Em Authentication > Users, crie manualmente um usuário administrador com e-mail e senha.
+4. Em Authentication > Sign Up, desative novos cadastros públicos.
+5. Em Project Settings > API, copie Project URL e a chave pública anon/publishable.
+6. Cole os dois valores em config.js e envie o arquivo atualizado ao GitHub.
+7. Abra /admin.html e entre com o usuário criado.
+
+SEGURANÇA
+- Nunca coloque a chave service_role/secret no config.js.
+- As políticas deste modelo permitem escrita a qualquer usuário autenticado. Por isso, mantenha o cadastro público desativado e crie apenas a conta administradora.
+- A chave pública pode ficar no navegador; a service_role nunca.
+- Se quiser segurança reforçada, depois podemos restringir as políticas pelo UID exato da conta administradora.
+
+OBSERVAÇÃO
+A publicação global depende da configuração do Supabase. Sem URL/chave e sem executar o SQL, a página abre com o design padrão, mas o painel não consegue salvar alterações online.
